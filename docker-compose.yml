@@ -89,6 +89,21 @@ services:
       retries: 10
       start_period: 15s
 
+  redis:
+    image: redis/redis-stack:7.4.0-v3
+    container_name: airline-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+      - "8001:8001"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   mongo-express:
     image: mongo-express:1
     container_name: airline-mongo-express
@@ -110,3 +125,4 @@ volumes:
   mongo-data:
   es-data:
   neo4j-data:
+  redis-data:

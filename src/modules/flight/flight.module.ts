@@ -5,11 +5,15 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { PrismaModule } from '../shared/infrastructure/prisma/prisma.module';
 import { ElasticsearchModule } from '../shared/infrastructure/elasticsearch/elasticsearch.module';
 import { Neo4jModule } from '../shared/infrastructure/neo4j/neo4j.module';
+import { RedisModule } from '../shared/infrastructure/redis/redis.module';
 import { FLIGHT_REPOSITORY_PORT } from './domain/repositories/flight.repository.interface';
 import { PrismaFlightRepository } from './infrastructure/persistence/prisma-flight.repository';
 import { FLIGHT_SEARCH_INDEX_PORT } from './application/ports/flight-search-index.port';
 import { ElasticsearchFlightSearchAdapter } from './infrastructure/search/elasticsearch-flight-search.adapter';
 import { SyncSearchIndexListener } from './infrastructure/search/sync-search-index.listener';
+import { QUERY_CACHE_PORT } from './application/ports/query-cache.port';
+import { RedisQueryCacheAdapter } from './infrastructure/cache/redis-query-cache.adapter';
+import { InvalidateQueryCacheListener } from './infrastructure/cache/invalidate-query-cache.listener';
 import { ROUTE_GRAPH_PORT } from './application/ports/route-graph.port';
 import { Neo4jRouteGraphAdapter } from './infrastructure/graph/neo4j-route-graph.adapter';
 import { HoldSeatsHandler } from './application/commands/hold-seats/hold-seats.handler';
@@ -27,6 +31,7 @@ import { ExpireSeatHoldsWorker } from './infrastructure/jobs/expire-seat-holds.w
     PrismaModule,
     ElasticsearchModule,
     Neo4jModule,
+    RedisModule,
     CqrsModule,
     ScheduleModule.forRoot(),
   ],
@@ -41,6 +46,10 @@ import { ExpireSeatHoldsWorker } from './infrastructure/jobs/expire-seat-holds.w
       useClass: ElasticsearchFlightSearchAdapter,
     },
     {
+      provide: QUERY_CACHE_PORT,
+      useClass: RedisQueryCacheAdapter,
+    },
+    {
       provide: ROUTE_GRAPH_PORT,
       useClass: Neo4jRouteGraphAdapter,
     },
@@ -51,6 +60,7 @@ import { ExpireSeatHoldsWorker } from './infrastructure/jobs/expire-seat-holds.w
     SearchFlightsHandler,
     FindCheapestRouteHandler,
     SyncSearchIndexListener,
+    InvalidateQueryCacheListener,
     ExpireSeatHoldsWorker,
     // Scoped to this module's own domain exceptions only (see @Catch(...) in
     // the filter), so binding it via APP_FILTER is safe even though the

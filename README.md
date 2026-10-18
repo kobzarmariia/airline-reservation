@@ -44,6 +44,7 @@ bounded-context boundaries.
 | Database | MongoDB |
 | ORM | [Prisma](https://www.prisma.io/) |
 | Flight search index | [Elasticsearch](https://www.elastic.co/elasticsearch) (read model, seeded from [OpenFlights](https://openflights.org/data.html) reference data) |
+| Query cache | [Redis](https://redis.io/) via `ioredis` (cache-aside for the seat map and flight search, invalidated by seat domain events) |
 | CQRS / Events | `@nestjs/cqrs`, `@nestjs/event-emitter` |
 | Scheduling | `@nestjs/schedule` (cron workers) |
 | API Docs | Swagger / OpenAPI (`@nestjs/swagger`) |

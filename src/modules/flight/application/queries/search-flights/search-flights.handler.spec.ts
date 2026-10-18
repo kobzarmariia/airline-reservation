@@ -2,6 +2,7 @@ import { it, describe, expect, beforeEach, jest } from '@jest/globals';
 import { SearchFlightsHandler } from './search-flights.handler';
 import { SearchFlightsQuery } from './search-flights.query';
 import type { FlightSearchIndexPort } from '../../ports/flight-search-index.port';
+import type { CacheEntry, QueryCachePort } from '../../ports/query-cache.port';
 
 function document(overrides: Partial<Record<string, unknown>> = {}) {
   return {
@@ -30,13 +31,58 @@ function document(overrides: Partial<Record<string, unknown>> = {}) {
 
 describe('SearchFlightsHandler', () => {
   let searchIndex: { search: jest.Mock };
+  let cache: { getOrLoad: jest.Mock; getGeneration: jest.Mock };
   let handler: SearchFlightsHandler;
 
   beforeEach(() => {
     searchIndex = { search: jest.fn() };
+    // Pass-through cache: always a miss, so the loader runs every time.
+    cache = {
+      getOrLoad: jest.fn(
+        async (_key: string, loader: () => Promise<CacheEntry<unknown>>) =>
+          (await loader()).value,
+      ),
+      getGeneration: jest.fn(() => Promise.resolve(3)),
+    };
     handler = new SearchFlightsHandler(
       searchIndex as unknown as FlightSearchIndexPort,
+      cache as unknown as QueryCachePort,
     );
+  });
+
+  it('caches results under the current search generation', async () => {
+    searchIndex.search.mockImplementationOnce(() => Promise.resolve([]));
+
+    await handler.execute(new SearchFlightsQuery({ origin: 'JFK' }));
+
+    expect(cache.getGeneration).toHaveBeenCalledWith('flight-search');
+    expect(cache.getOrLoad).toHaveBeenCalledWith(
+      expect.stringMatching(/^flight-search:v3:[0-9a-f]{40}$/),
+      expect.any(Function),
+    );
+  });
+
+  it('uses the same cache key for equivalent criteria', async () => {
+    searchIndex.search.mockImplementation(() => Promise.resolve([]));
+    const departureDate = '2026-09-01T00:00:00.000Z';
+
+    await handler.execute(
+      new SearchFlightsQuery({
+        origin: 'JFK',
+        departureDate: new Date(departureDate),
+      }),
+    );
+    await handler.execute(
+      new SearchFlightsQuery({
+        departureDate: new Date(departureDate),
+        origin: 'JFK',
+        destination: undefined,
+      }),
+    );
+
+    const [firstKey] = cache.getOrLoad.mock.calls[0];
+    const [secondKey] = cache.getOrLoad.mock.calls[1];
+    expect(secondKey).toBe(firstKey);
   });
 
   it('forwards query criteria to the search index port', async () => {
