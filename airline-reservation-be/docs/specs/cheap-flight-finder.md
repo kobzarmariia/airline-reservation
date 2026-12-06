@@ -43,4 +43,4 @@ Source: https://mariiakobzar.atlassian.net/wiki/spaces/airlineres/pages/196621/C
 
 ## Open questions
 
-1. The graph is updated by a listener after each seat change, so a search a moment after a hold can still include that seat. Is criterion 9's limit of 5 seconds acceptable? Decides: product owner.
+1. The graph is updated by a listener after each seat change, so a search a moment after a hold can still include that seat. Is criterion 9's limit of 5 seconds acceptable? Decides: product owner. Answer: Yes

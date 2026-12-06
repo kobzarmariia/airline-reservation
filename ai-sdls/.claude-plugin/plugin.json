@@ -10,6 +10,8 @@
     "./skills/interview",
     "./skills/to-requirements",
     "./skills/publish-requirements",
-    "./skills/to-spec"
+    "./skills/to-spec",
+    "./skills/to-tickets",
+    "./skills/publish-tickets"
   ]
 }
