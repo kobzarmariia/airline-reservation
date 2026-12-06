@@ -12,6 +12,7 @@
     "./skills/publish-requirements",
     "./skills/to-spec",
     "./skills/to-tickets",
-    "./skills/publish-tickets"
+    "./skills/publish-tickets",
+    "./skills/implement"
   ]
 }
