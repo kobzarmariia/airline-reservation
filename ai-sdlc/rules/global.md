@@ -1,4 +1,4 @@
-# Project rules (ai-sdls)
+# Project rules (ai-sdlc)
 
 Rules for every service in this repo. Each service folder has its own `CLAUDE.md` with that service's stack rules, loaded when you work there. The service map below these rules lists the services and what each depends on.
 

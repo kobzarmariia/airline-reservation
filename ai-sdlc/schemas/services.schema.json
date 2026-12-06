@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ai-sdls service map",
-  "description": "The services of one repo and what each consumes from the others. Lives at .claude/ai-sdls/services.json in the repo; written by /ai-sdls:onboard.",
+  "title": "ai-sdlc service map",
+  "description": "The services of one repo and what each consumes from the others. Lives at .claude/ai-sdlc/services.json in the repo; written by /ai-sdlc:onboard.",
   "type": "object",
   "required": ["version", "services"],
   "additionalProperties": false,

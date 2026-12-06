@@ -7,7 +7,7 @@ argument-hint: "<feature-slug>"
 
 # To tickets
 
-**Paths.** The service map is `.claude/ai-sdls/services.json` under the repo root. Specs are `<service-path>/docs/specs/<feature-slug>.md`.
+**Paths.** The service map is `.claude/ai-sdlc/services.json` under the repo root. Specs are `<service-path>/docs/specs/<feature-slug>.md`.
 
 ## Input
 

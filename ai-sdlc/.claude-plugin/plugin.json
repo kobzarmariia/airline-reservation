@@ -1,5 +1,5 @@
 {
-  "name": "ai-sdls",
+  "name": "ai-sdlc",
   "version": "0.1.0",
   "description": "Shared AI development rules and skills for multi-service repos: onboards each service and writes its CLAUDE.md rules.",
   "author": {

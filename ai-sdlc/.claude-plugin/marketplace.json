@@ -1,12 +1,12 @@
 {
-  "name": "ai-sdls",
+  "name": "ai-sdlc",
   "description": "Shared AI development rules and skills for multi-service repos.",
   "owner": {
     "name": "Maria Kobzar"
   },
   "plugins": [
     {
-      "name": "ai-sdls",
+      "name": "ai-sdlc",
       "source": "./",
       "description": "Shared AI development rules and skills for multi-service repos."
     }

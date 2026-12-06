@@ -7,7 +7,7 @@ argument-hint: <TICKET-KEY>
 
 # Implement
 
-**Paths.** The plugin root is the folder holding `.claude-plugin/`; its stack rules are `rules/global.md`. The service map is `.claude/ai-sdls/services.json` under the repo root. Specs are `<service-path>/docs/specs/<feature-slug>.md`.
+**Paths.** The plugin root is the folder holding `.claude-plugin/`; its stack rules are `rules/global.md`. The service map is `.claude/ai-sdlc/services.json` under the repo root. Specs are `<service-path>/docs/specs/<feature-slug>.md`.
 
 ## Input
 

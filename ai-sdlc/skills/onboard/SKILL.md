@@ -11,7 +11,7 @@ Set up the repo by interviewing the team. Propose each answer from evidence in t
 
 If `$ARGUMENTS` names a service path, run steps 3 to 5 for that service only.
 
-**Paths.** The plugin root is the folder holding `.claude-plugin/`; templates are in its `templates/`, the map format in `schemas/services.schema.json`. The service map is `.claude/ai-sdls/services.json` under the repo root.
+**Paths.** The plugin root is the folder holding `.claude-plugin/`; templates are in its `templates/`, the map format in `schemas/services.schema.json`. The service map is `.claude/ai-sdlc/services.json` under the repo root.
 
 Ask at most four questions at a time, each with your proposed answer.
 

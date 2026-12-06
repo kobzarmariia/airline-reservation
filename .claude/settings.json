@@ -1,12 +1,12 @@
 {
   "enabledPlugins": {
-    "ai-sdls@ai-sdls": true
+    "ai-sdlc@ai-sdlc": true
   },
   "extraKnownMarketplaces": {
-    "ai-sdls": {
+    "ai-sdlc": {
       "source": {
         "source": "directory",
-        "path": "./ai-sdls"
+        "path": "./ai-sdlc"
       }
     }
   },
