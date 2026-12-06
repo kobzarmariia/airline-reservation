@@ -9,6 +9,7 @@
     "./skills/onboard",
     "./skills/interview",
     "./skills/to-requirements",
-    "./skills/publish-requirements"
+    "./skills/publish-requirements",
+    "./skills/to-spec"
   ]
 }
