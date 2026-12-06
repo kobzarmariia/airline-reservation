@@ -16,6 +16,7 @@ import { RedisQueryCacheAdapter } from './infrastructure/cache/redis-query-cache
 import { InvalidateQueryCacheListener } from './infrastructure/cache/invalidate-query-cache.listener';
 import { ROUTE_GRAPH_PORT } from './application/ports/route-graph.port';
 import { Neo4jRouteGraphAdapter } from './infrastructure/graph/neo4j-route-graph.adapter';
+import { SyncRouteGraphListener } from './infrastructure/graph/sync-route-graph.listener';
 import { HoldSeatsHandler } from './application/commands/hold-seats/hold-seats.handler';
 import { ConfirmSeatsHandler } from './application/commands/confirm-seats/confirm-seats.handler';
 import { ReleaseSeatsHandler } from './application/commands/release-seats/release-seats.handler';
@@ -60,6 +61,7 @@ import { ExpireSeatHoldsWorker } from './infrastructure/jobs/expire-seat-holds.w
     SearchFlightsHandler,
     FindCheapestRouteHandler,
     SyncSearchIndexListener,
+    SyncRouteGraphListener,
     InvalidateQueryCacheListener,
     ExpireSeatHoldsWorker,
     // Scoped to this module's own domain exceptions only (see @Catch(...) in

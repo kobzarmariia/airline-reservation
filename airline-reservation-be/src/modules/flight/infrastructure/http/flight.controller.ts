@@ -70,20 +70,17 @@ export class FlightController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary:
-      'Find the cheapest itinerary between two airports/cities/countries, with at most maxStops intermediate stops.',
+      'Find up to 5 of the cheapest itineraries between two airports/cities/countries, with at most maxStops intermediate stops.',
   })
   @ApiOkResponse({
     description:
-      'The cheapest itinerary found, or null if none exists within maxStops.',
-    type: CheapestRouteDto,
+      "Up to 5 itineraries, ordered by totalPrice, then stops, then the first leg's departureTime. Empty when none exists within maxStops.",
+    type: [CheapestRouteDto],
   })
   async findCheapestRoute(
     @Query() dto: FindCheapestRouteQueryDto,
-  ): Promise<CheapestRouteDto | null> {
-    return this.queryBus.execute<
-      FindCheapestRouteQuery,
-      CheapestRouteDto | null
-    >(
+  ): Promise<CheapestRouteDto[]> {
+    return this.queryBus.execute<FindCheapestRouteQuery, CheapestRouteDto[]>(
       new FindCheapestRouteQuery({
         origin: dto.origin,
         destination: dto.destination,
