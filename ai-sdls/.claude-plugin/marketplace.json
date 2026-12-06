@@ -1,0 +1,14 @@
+{
+  "name": "ai-sdls",
+  "description": "Shared AI development rules and skills for multi-service repos.",
+  "owner": {
+    "name": "Maria Kobzar"
+  },
+  "plugins": [
+    {
+      "name": "ai-sdls",
+      "source": "./",
+      "description": "Shared AI development rules and skills for multi-service repos."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ai-sdls",
+  "version": "0.1.0",
+  "description": "Shared AI development rules and skills for multi-service repos: onboards each service and writes its CLAUDE.md rules.",
+  "author": {
+    "name": "Maria Kobzar"
+  },
+  "skills": [
+    "./skills/onboard",
+    "./skills/interview",
+    "./skills/to-requirements",
+    "./skills/publish-requirements"
+  ]
+}

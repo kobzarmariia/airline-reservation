@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ai-sdls service map",
+  "description": "The services of one repo and what each consumes from the others. Lives at .claude/ai-sdls/services.json in the repo; written by /ai-sdls:onboard.",
+  "type": "object",
+  "required": ["version", "services"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "path", "stack", "dependsOn"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Short kebab-case name, used as the commit scope." },
+          "path": { "type": "string", "description": "Folder relative to the repo root, without a trailing slash." },
+          "stack": { "type": "string", "description": "Language, framework and major libraries, one line." },
+          "dependsOn": {
+            "type": "array",
+            "description": "What this service consumes from other services. Empty when it consumes nothing.",
+            "items": {
+              "type": "object",
+              "required": ["service", "via"],
+              "additionalProperties": false,
+              "properties": {
+                "service": { "type": "string", "description": "The name of the service depended on." },
+                "via": { "type": "string", "description": "The kind of contract, e.g. HTTP API, event, shared table." },
+                "contract": { "type": "string", "description": "The routes, events or tables used." },
+                "evidence": { "type": "string", "description": "The file, relative to the repo root, that shows the dependency." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
