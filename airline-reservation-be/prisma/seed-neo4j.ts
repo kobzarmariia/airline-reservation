@@ -77,9 +77,14 @@ async function main(): Promise<void> {
 
     console.log(`Creating ${flights.length} flight nodes and edges...`);
     for (const flight of flights) {
-      const startingPrice = flight.seats.reduce(
-        (min, seat) => Math.min(min, seat.price),
-        Infinity,
+      // Same values SyncRouteGraphListener keeps in sync after seat changes:
+      // the available seat count and the cheapest available seat price.
+      const availableSeats = flight.seats.filter(
+        (seat) => seat.status === 'AVAILABLE',
+      );
+      const cheapestPrice = availableSeats.reduce<number | null>(
+        (min, seat) => (min === null ? seat.price : Math.min(min, seat.price)),
+        null,
       );
 
       await session.run(
@@ -89,7 +94,8 @@ async function main(): Promise<void> {
            flightNumber: $flightNumber,
            departureTime: datetime($departureTime),
            arrivalTime: datetime($arrivalTime),
-           price: $price
+           price: $price,
+           availableSeats: $availableSeats
          })-[:ARRIVAL]->(d)`,
         {
           origin: flight.originAirport,
@@ -98,7 +104,8 @@ async function main(): Promise<void> {
           flightNumber: flight.flightNumber,
           departureTime: flight.departureTime.toISOString(),
           arrivalTime: flight.arrivalTime.toISOString(),
-          price: startingPrice,
+          price: cheapestPrice ?? 0,
+          availableSeats: neo4j.int(availableSeats.length),
         },
       );
     }

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "name": "be",
+      "path": "airline-reservation-be",
+      "stack": "NestJS 11, TypeScript, @nestjs/cqrs, Prisma 6 on MongoDB, Elasticsearch 9, Neo4j 5, Redis (ioredis)",
+      "dependsOn": []
+    },
+    {
+      "name": "ui",
+      "path": "airline-reservation-ui",
+      "stack": "React 19, Vite 7, TypeScript",
+      "dependsOn": [
+        {
+          "service": "be",
+          "via": "HTTP API (Vite dev proxy /api -> :3000)",
+          "contract": "GET /flights, GET /flights/:flightId/seats, POST /flights/:flightId/holds, DELETE /flights/:flightId/holds/:holdId, POST /reservations, POST /reservations/:id/confirm, POST /reservations/:id/cancel",
+          "evidence": "airline-reservation-ui/src/api.ts"
+        }
+      ]
+    }
+  ]
+}
