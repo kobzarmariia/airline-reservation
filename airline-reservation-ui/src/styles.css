@@ -109,3 +109,32 @@ button.seat:disabled { opacity: 1; cursor: default; }
 .payment p, .confirmed p { margin: 0; }
 .hint { font-size: 0.8rem; }
 .confirmed h3 { color: var(--ok); }
+
+/* Cheap flights page */
+.page-nav { font-size: 0.9rem; }
+.page-nav a { color: var(--accent); text-decoration: none; }
+.page-nav a:hover { text-decoration: underline; }
+
+select {
+  font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--border);
+  border-radius: 6px; background: #fff; color: var(--text);
+}
+.cheap-flights .search-form label { width: 90px; }
+.cheap-flights .search-form label.grow { flex: 1; min-width: 180px; }
+
+.form-errors { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.25rem; }
+
+.itinerary-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.75rem; }
+.itinerary { border: 1px solid var(--border); border-radius: 8px; background: #fafbfd; padding: 0.75rem 1rem; }
+.itinerary-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem; }
+.itinerary-header .price { font-size: 1.1rem; }
+.leg-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+.leg {
+  display: grid; grid-template-columns: 5rem 7rem minmax(0, 1fr) auto; gap: 0.75rem;
+  align-items: baseline; font-size: 0.85rem; color: var(--muted);
+  border-top: 1px dashed var(--border); padding-top: 0.35rem;
+}
+.leg-number { font-weight: 600; color: var(--text); }
+.leg-route { color: var(--text); }
+.leg-price { color: var(--text); }
+@media (max-width: 600px) { .leg { grid-template-columns: 1fr auto; } }
