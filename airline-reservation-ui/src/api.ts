@@ -79,6 +79,29 @@ export interface SearchParams {
   q?: string;
 }
 
+/** One flight of an itinerary from `GET /flights/routes`. */
+export interface RouteLeg {
+  flightId: string;
+  flightNumber: string;
+  /** IATA code. */
+  origin: string;
+  /** IATA code. */
+  destination: string;
+  /** ISO 8601 UTC. */
+  departureTime: string;
+  /** ISO 8601 UTC. */
+  arrivalTime: string;
+  /** Cheapest available seat price, US dollars in major units. */
+  price: number;
+}
+
+export interface Itinerary {
+  legs: RouteLeg[];
+  /** Sum of the legs' prices, US dollars in major units. */
+  totalPrice: number;
+  stops: number;
+}
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -118,6 +141,16 @@ export const api = {
       if (v !== undefined && v !== '') qs.set(k, String(v));
     }
     return request(`/flights?${qs.toString()}`);
+  },
+
+  /** Up to 5 itineraries, already ranked by the API. */
+  findCheapestRoutes(
+    origin: string,
+    destination: string,
+    maxStops: number,
+  ): Promise<Itinerary[]> {
+    const qs = new URLSearchParams({ origin, destination, maxStops: String(maxStops) });
+    return request(`/flights/routes?${qs.toString()}`);
   },
 
   getSeatMap(flightId: string): Promise<FlightSeatMap> {
