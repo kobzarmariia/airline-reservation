@@ -16,6 +16,18 @@ export function formatMinor(amount: number, currency: string): string {
   }
 }
 
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+/** Formats US dollars given in major units, e.g. 249 → "$249.00". */
+export function formatUsd(amount: number): string {
+  return usd.format(amount);
+}
+
 export function secondsUntil(iso: string, now: number): number {
   return Math.max(0, Math.floor((new Date(iso).getTime() - now) / 1000));
 }
