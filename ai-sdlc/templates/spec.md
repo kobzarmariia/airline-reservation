@@ -1,6 +1,6 @@
 # {{Feature title}}: {{service name from the service map}}
 
-Source: {{Confluence page link or spec file path, identical in every spec for the feature}}
+Source: {{Confluence page link, or path of the requirements draft or spec used as the source, identical in every spec for the feature}}
 
 ## Acceptance criteria
 
