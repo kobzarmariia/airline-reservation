@@ -15,13 +15,21 @@ One source in `$ARGUMENTS`: `confluence:<page>` or `file:<path>`, and optionally
 
 ## Steps
 
-1. Read the service map and decide which services are affected: those a criterion needs to change, and the consumers of any contract that changes. `--services` sets the list; stop if a name isn't in the map.
-2. Read the source.
-   - **Confluence:** stop unless the Atlassian connector is connected. Extract the numbered acceptance criteria.
-   - **File:** keep all existing content. Invoke `ai-sdlc:interview` to fill the gaps, one service at a time.
-3. Draft `<service-path>/docs/specs/<feature-slug>.md` for each affected service from the template. Each spec lists its acceptance criteria, the contract changes it depends on, and the files it expects to change.
-4. Compare the specs. If two contradict each other, for example on a contract's shape, write nothing and report both passages.
-5. Write the specs, show them, and stop for approval. Don't create tickets.
+1. Read the source.
+   - **Confluence:** stop unless the Atlassian connector is connected. Read the page's status, or the label `publish-requirements` used in its place. Stop and report it unless it is `Approved`. Extract the numbered acceptance criteria.
+   - **File:** keep all existing content.
+2. Read the service map and decide which services are affected: those a criterion needs to change, and the consumers of any contract that changes. `--services` sets the list; stop if a name isn't in the map.
+3. For each affected service, read its `CLAUDE.md`, the code and contracts the criteria touch, and its existing `docs/specs/<feature-slug>.md`, if any. Look facts up here; don't ask the owner for them.
+4. Invoke `ai-sdlc:interview` to settle what is still open, one service at a time.
+   - **Confluence:** ask only about technical decisions, such as a contract's shape. If an answer would change a requirement, stop and report it: the page must be changed and approved again first.
+   - **File:** ask about any gap.
+5. Draft `<service-path>/docs/specs/<feature-slug>.md` for each affected service from the template. If the spec exists, update it: keep its criteria numbers, add new criteria at the end of the numbering, and list any criterion you change or remove when you show the specs.
+6. Check the drafts together and fix what fails:
+   - Every source criterion is cited by at least one spec criterion, and every citation points to a real source criterion. With `--services`, report uncited criteria instead of fixing them: they may belong to a service left out. For a file source without numbered criteria, skip this check.
+   - Every path marked changed under "Files expected to change" exists in the service.
+   - No placeholders remain.
+7. Compare the specs. If two contradict each other, for example on a contract's shape, write nothing and report both passages.
+8. Write the specs, show them, and stop for approval. Don't create tickets.
 
 ## Rules
 
