@@ -1,6 +1,6 @@
 ---
 name: submit
-description: Test, commit and push an implemented Jira task, then open its pull request. Run when the changes from implement are reviewed.
+description: Test, commit and push an implemented task, then open its pull request. Run when the changes from implement are reviewed.
 disable-model-invocation: true
 argument-hint: "[TICKET-KEY]"
 ---
@@ -22,13 +22,13 @@ The ticket key in `$ARGUMENTS`, or the one in the current branch name, `feat/<TI
 
 ## Steps
 
-1. **Find the task:** look the key up in the ticket drafts to get its service, spec, criteria and dependencies. If no draft has it, read the task from Jira. If neither has it, stop and ask.
+1. **Find the task:** look the key up in the ticket drafts to get its service, spec, criteria and dependencies. If no draft has it and the key doesn't start with `LOCAL-` (a task that isn't in Jira), read the task from Jira. If neither has it, stop and ask.
 2. **Check the scope:** compare every changed file, committed or not, including untracked ones, with the spec's "Files expected to change". If a file isn't listed, stop and ask whether to include it.
 3. **Run the checks:** the tests of every service changed, plus its lint and build scripts if it has them. If anything fails, stop and show the failing output. Don't fix it here.
 4. **Commit and push:** stage the files from step 2 by name, commit with the ticket key in the message footer as `Refs: <TICKET-KEY>`, and push the branch to `origin`.
 5. **Open the pull request** with `gh pr create` against the default branch:
    - **Title:** `feat(<service>): <what changes> (<TICKET-KEY>)`, using the type that fits the change.
-   - **Body:** what the pull request rules in `rules/global.md` ask for, plus links to the Jira task and the spec, and each acceptance criterion by number with the test that covers it. Mark a criterion without a test as "not tested".
+   - **Body:** what the pull request rules in `rules/global.md` ask for, plus a link to the spec, a link to the Jira task unless the key starts with `LOCAL-`, and each acceptance criterion by number with the test that covers it. Mark a criterion without a test as "not tested".
    - **Draft:** pass `--draft` if a task this one depends on isn't merged yet, and name that task in the body.
 6. **Report** the pull request link, the check results and any criterion not tested. Stop.
 

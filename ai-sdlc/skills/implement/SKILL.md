@@ -1,17 +1,20 @@
 ---
 name: implement
-description: Implement one Jira task in its service repo, limited to the files its spec lists.
+description: Implement one task, from Jira or a local ticket draft, in its service repo, limited to the files its spec lists.
 disable-model-invocation: true
 argument-hint: <TICKET-KEY>
 ---
 
 # Implement
 
-**Paths.** The plugin root is the folder holding `.claude-plugin/`; its stack rules are `rules/global.md`. The service map is `.claude/ai-sdlc/services.json` under the repo root. Specs are `<service-path>/docs/specs/<feature-slug>.md`.
+**Paths.** The plugin root is the folder holding `.claude-plugin/`; its stack rules are `rules/global.md`. The service map is `.claude/ai-sdlc/services.json` under the repo root. Specs are `<service-path>/docs/specs/<feature-slug>.md`. Ticket drafts are `tickets/drafts/<feature-slug>.md`.
 
 ## Input
 
-The ticket key in `$ARGUMENTS`. If it's missing, stop and ask. If the Atlassian connector isn't connected, stop and name the missing connection.
+The ticket key in `$ARGUMENTS`. If it's missing, stop and ask. Read the task from:
+
+- **Jira**, when the Atlassian connector is connected and the key doesn't start with `LOCAL-`. If Jira has no such task, stop and report it.
+- **The ticket draft** that has the key in a task title, otherwise. A `LOCAL-` key is written there by hand for a task that isn't in Jira. If no draft has the key, or more than one task does, stop and report it. For a Jira key, say that the draft was used and may be older than the Jira task.
 
 ## Steps
 
