@@ -2,8 +2,10 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { FlightSearch } from './components/FlightSearch';
 import { FlightBooking } from './components/FlightBooking';
 import { CheapFlights } from './components/CheapFlights';
+import { BookingLookup } from './components/BookingLookup';
 
 const CHEAP_FLIGHTS_PATH = '/cheap-flights';
+const MY_BOOKING_PATH = '/my-booking';
 
 export function App() {
   const [flightId, setFlightId] = useState<string | null>(null);
@@ -27,6 +29,7 @@ export function App() {
   }
 
   const onCheapFlights = path === CHEAP_FLIGHTS_PATH;
+  const onMyBooking = path === MY_BOOKING_PATH;
 
   return (
     <div className="app">
@@ -34,20 +37,23 @@ export function App() {
         <h1>✈ Airline Reservation</h1>
       </header>
       <main>
-        {onCheapFlights ? (
+        {onCheapFlights || onMyBooking ? (
           <>
             <nav className="page-nav">
               <a href="/" onClick={(e) => navigate(e, '/')}>
                 ← Back to start
               </a>
             </nav>
-            <CheapFlights />
+            {onCheapFlights ? <CheapFlights /> : <BookingLookup />}
           </>
         ) : (
           <>
             <nav className="page-nav">
               <a href={CHEAP_FLIGHTS_PATH} onClick={(e) => navigate(e, CHEAP_FLIGHTS_PATH)}>
                 Find cheap flights
+              </a>
+              <a href={MY_BOOKING_PATH} onClick={(e) => navigate(e, MY_BOOKING_PATH)}>
+                My booking
               </a>
             </nav>
             <FlightSearch selectedFlightId={flightId} onSelect={setFlightId} />

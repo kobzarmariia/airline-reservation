@@ -7,6 +7,7 @@ A small React + Vite front end for the Nest API in [`../airline-reservation-be`]
 3. Select seats and hold them (`POST /flights/:id/holds`), with a countdown to hold expiry, or release them (`DELETE /flights/:id/holds/:holdId`)
 4. Enter passenger details and create a reservation (`POST /reservations`)
 5. Pay and confirm (`POST /reservations/:id/confirm`), or cancel (`POST /reservations/:id/cancel`)
+6. Look up a booking with its reservation ID and a passenger's email on `/my-booking` (`POST /reservations/lookup`)
 
 ## Run
 

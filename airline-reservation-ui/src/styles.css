@@ -111,7 +111,7 @@ button.seat:disabled { opacity: 1; cursor: default; }
 .confirmed h3 { color: var(--ok); }
 
 /* Cheap flights page */
-.page-nav { font-size: 0.9rem; }
+.page-nav { font-size: 0.9rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }
 .page-nav a { color: var(--accent); text-decoration: none; }
 .page-nav a:hover { text-decoration: underline; }
 
@@ -138,3 +138,15 @@ select {
 .leg-route { color: var(--text); }
 .leg-price { color: var(--text); }
 @media (max-width: 600px) { .leg { grid-template-columns: 1fr auto; } }
+
+/* Booking lookup page */
+.booking-details { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; display: grid; gap: 1rem; overflow-x: auto; }
+.booking-details dl { margin: 0; display: grid; gap: 0.35rem; }
+.booking-details dl div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.75rem; }
+.booking-details dt { color: var(--muted); }
+.booking-details dd { margin: 0; overflow-wrap: anywhere; }
+.payment-deadline { margin: 0; font-weight: 600; }
+.booking-details table { width: 100%; border-collapse: collapse; }
+.booking-details caption { text-align: left; font-weight: 600; margin-bottom: 0.35rem; }
+.booking-details th, .booking-details td { text-align: left; padding: 0.35rem 0.75rem 0.35rem 0; border-top: 1px solid var(--border); }
+.booking-details th { color: var(--muted); font-size: 0.8rem; font-weight: 400; }
