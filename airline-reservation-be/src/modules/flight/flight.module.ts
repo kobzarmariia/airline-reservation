@@ -21,6 +21,7 @@ import { HoldSeatsHandler } from './application/commands/hold-seats/hold-seats.h
 import { ConfirmSeatsHandler } from './application/commands/confirm-seats/confirm-seats.handler';
 import { ReleaseSeatsHandler } from './application/commands/release-seats/release-seats.handler';
 import { GetFlightSeatMapHandler } from './application/queries/get-flight-seat-map/get-flight-seat-map.handler';
+import { GetFlightDetailsHandler } from './application/queries/get-flight-details/get-flight-details.handler';
 import { SearchFlightsHandler } from './application/queries/search-flights/search-flights.handler';
 import { FindCheapestRouteHandler } from './application/queries/find-cheapest-route/find-cheapest-route.handler';
 import { FlightController } from './infrastructure/http/flight.controller';
@@ -58,6 +59,7 @@ import { ExpireSeatHoldsWorker } from './infrastructure/jobs/expire-seat-holds.w
     ConfirmSeatsHandler,
     ReleaseSeatsHandler,
     GetFlightSeatMapHandler,
+    GetFlightDetailsHandler,
     SearchFlightsHandler,
     FindCheapestRouteHandler,
     SyncSearchIndexListener,
@@ -78,6 +80,7 @@ import { ExpireSeatHoldsWorker } from './infrastructure/jobs/expire-seat-holds.w
     ConfirmSeatsHandler,
     ReleaseSeatsHandler,
     GetFlightSeatMapHandler,
+    GetFlightDetailsHandler,
     SearchFlightsHandler,
     FindCheapestRouteHandler,
   ],

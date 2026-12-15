@@ -285,7 +285,7 @@ export function FlightBooking({ flightId }: { flightId: string }) {
             <div className="payment">
               <h3>Payment</h3>
               <p>
-                Reservation <code>{step.reservation.reservationId.slice(0, 8)}</code> ·{' '}
+                Reservation <code>{step.reservation.reservationId}</code> ·{' '}
                 {step.reservation.status}
               </p>
               <p className="total">

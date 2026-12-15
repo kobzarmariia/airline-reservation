@@ -102,6 +102,43 @@ export interface Itinerary {
   stops: number;
 }
 
+export type BookingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'EXPIRED';
+
+export interface BookingFlight {
+  flightNumber: string;
+  /** IATA code. */
+  origin: string;
+  /** IATA code. */
+  destination: string;
+  /** ISO 8601 UTC. */
+  departureTime: string;
+  /** ISO 8601 UTC. */
+  arrivalTime: string;
+}
+
+export interface BookingPassenger {
+  firstName: string;
+  lastName: string;
+  seatNumber: string;
+  /** Minor currency units (e.g. cents). */
+  priceAmount: number;
+  priceCurrency: string;
+}
+
+/** A booking from `POST /reservations/lookup`. */
+export interface BookingDetails {
+  reservationId: string;
+  status: BookingStatus;
+  /** ISO 8601 UTC; `null` unless the booking is waiting for payment. */
+  paymentDeadline: string | null;
+  /** Minor currency units (e.g. cents). */
+  totalPriceAmount: number;
+  totalPriceCurrency: string;
+  flight: BookingFlight;
+  /** In the order the seats were reserved. */
+  passengers: BookingPassenger[];
+}
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -179,6 +216,14 @@ export const api = {
     return request('/reservations', {
       method: 'POST',
       body: JSON.stringify(input),
+    });
+  },
+
+  /** Sends both values in the body, so they never appear in a URL. */
+  lookUpBooking(reservationId: string, email: string): Promise<BookingDetails> {
+    return request('/reservations/lookup', {
+      method: 'POST',
+      body: JSON.stringify({ reservationId, email }),
     });
   },
 

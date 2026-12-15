@@ -6,10 +6,13 @@ import {
   Param,
   Post,
 } from '@nestjs/common';
-import { CommandBus } from '@nestjs/cqrs';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
+  ApiBadRequestResponse,
   ApiCreatedResponse,
+  ApiInternalServerErrorResponse,
   ApiNoContentResponse,
+  ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
@@ -21,16 +24,22 @@ import { ConfirmReservationCommand } from '../../../application/commands/confirm
 import { ConfirmReservationResult } from '../../../application/commands/confirm-reservation/confirm-reservation.result';
 import { CancelReservationCommand } from '../../../application/commands/cancel-reservation/cancel-reservation.command';
 import { CancelReservationResult } from '../../../application/commands/cancel-reservation/cancel-reservation.result';
+import { LookUpReservationQuery } from '../../../application/queries/look-up-reservation/look-up-reservation.query';
+import { BookingDetailsDto } from '../../../application/queries/look-up-reservation/booking-details.dto';
 import { CreateReservationRequestDto } from '../dtos/create-reservation-request.dto';
 import { CreateReservationResponseDto } from '../dtos/create-reservation-response.dto';
 import { ConfirmReservationRequestDto } from '../dtos/confirm-reservation-request.dto';
 import { ConfirmReservationResponseDto } from '../dtos/confirm-reservation-response.dto';
 import { CancelReservationRequestDto } from '../dtos/cancel-reservation-request.dto';
+import { LookUpReservationRequestDto } from '../dtos/look-up-reservation-request.dto';
 
 @ApiTags('reservations')
 @Controller('reservations')
 export class ReservationController {
-  constructor(private readonly commandBus: CommandBus) {}
+  constructor(
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
+  ) {}
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
@@ -70,6 +79,37 @@ export class ReservationController {
       totalPriceCurrency: result.totalPrice.currency,
       holdExpiresAt: result.holdExpiresAt.toISOString(),
     });
+  }
+
+  // A POST although it only reads: the reservation ID and email must stay out
+  // of the URL.
+  @Post('lookup')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Look up a booking by reservation ID and passenger email.',
+  })
+  @ApiOkResponse({
+    description: 'The booking with its flight and passengers.',
+    type: BookingDetailsDto,
+  })
+  @ApiBadRequestResponse({
+    description: 'A field is missing, not a string, or blank.',
+  })
+  @ApiNotFoundResponse({
+    description: 'No booking matches the reservation ID and email.',
+  })
+  @ApiInternalServerErrorResponse({
+    description: "The booking's flight details could not be read.",
+  })
+  async lookUp(
+    @Body() dto: LookUpReservationRequestDto,
+  ): Promise<BookingDetailsDto> {
+    return this.queryBus.execute<LookUpReservationQuery, BookingDetailsDto>(
+      new LookUpReservationQuery({
+        reservationId: dto.reservationId,
+        email: dto.email,
+      }),
+    );
   }
 
   @Post(':id/confirm')

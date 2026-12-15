@@ -228,6 +228,22 @@ export class Reservation {
     return this.status;
   }
 
+  // The status as of `now`: a PENDING reservation past its deadline counts as
+  // EXPIRED even before the expiry job has stored that.
+  getStatusAt(now: Date): ReservationStatus {
+    if (this.status === ReservationStatus.PENDING && now > this.holdExpiresAt) {
+      return ReservationStatus.EXPIRED;
+    }
+    return this.status;
+  }
+
+  hasPassengerWithEmail(email: string): boolean {
+    const normalizedEmail = email.trim().toLowerCase();
+    return this.seatAssignments.some(
+      (assignment) => assignment.passenger.email === normalizedEmail,
+    );
+  }
+
   getHoldExpiresAt(): Date {
     return this.holdExpiresAt;
   }
