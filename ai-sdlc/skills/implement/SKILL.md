@@ -15,13 +15,14 @@ The ticket key in `$ARGUMENTS`. If it's missing, stop and ask. If the Atlassian 
 
 ## Steps
 
-1. **Read the context:** the task and its labels, the spec in `docs/specs/`, the service's `CLAUDE.md`, the stack rules from the plugin, and the contract files the task implements or consumes.
-2. **Create the branch:** `feat/<TICKET-KEY>-<slug>`, from the default branch.
-3. **Plan the change:** list the files the spec expects to change. If you need a file outside that list, stop and ask.
-4. **Write the code:** only in the listed files. Don't change anything else.
+1. **Read the context:** the task and its labels, the spec it links to, the service's `CLAUDE.md`, the stack rules from the plugin, and the contract files the task implements or consumes. If the spec is missing or has open questions, stop and report it.
+2. **Check it can start:** every task this one depends on is merged into the default branch, and the working tree is clean. If not, stop and report it.
+3. **Create the branch:** `feat/<TICKET-KEY>-<slug>`, from the up-to-date default branch. If it already exists, switch to it and continue from what's there.
+4. **Plan the change:** match each acceptance criterion in the task to the files that will change and the test that will prove it. Use only files under the spec's "Files expected to change". If you need another file, or a criterion has no test, stop and ask.
+5. **Write the code and tests:** one criterion at a time, following the patterns of the neighbouring code. If the spec turns out to be wrong or contradictory, stop and ask.
+6. **Verify:** run the service's tests, lint and build, and fix failures this change caused. Done means every criterion has a passing test. If a failure was there before, report it.
+7. **Report:** each criterion with its test, the files changed, the check results and any follow-ups. Stop, and suggest `/ai-sdlc:submit <TICKET-KEY>` once the changes are reviewed.
 
 ## Rules
 
 - Work only in the service the task names. Find it through the service map.
-- No secrets or personal data in code, logs or commits.
-- Don't commit or push unless asked.
