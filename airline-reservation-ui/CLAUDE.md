@@ -24,7 +24,10 @@ A React single-page app for searching flights, viewing a flight's seat map, hold
 
 ## Testing
 
-- No automated tests and no test runner yet. Before reporting done, `npm run build` must pass (`tsc -b` type-checks, then the Vite build).
+- `npm test` (Vitest, jsdom, Testing Library). New behaviour needs a `*.test.ts` or `*.test.tsx` next to the code. Tests need no running services.
+- Component tests drive the page as a user would: find elements by role or label, act with `user-event`, and stub the backend with `vi.spyOn(api, '<method>')`. Copy `src/components/FlightSearch.test.tsx`.
+- Vitest globals are off: import `describe`, `it`, `expect` and `vi` from `vitest`.
+- Before reporting done, `npm test` and `npm run build` must pass. The build type-checks the tests too.
 - Then check the flow by hand: run `be` first (in `airline-reservation-be/`: `docker compose up -d`, `npm run start:dev`), then `npm run dev` here and open http://localhost:5173.
 
 ## Gotchas
