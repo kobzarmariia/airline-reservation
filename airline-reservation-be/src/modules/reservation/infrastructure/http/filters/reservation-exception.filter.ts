@@ -18,6 +18,8 @@ import { ConcurrencyConflictException } from '../../../domain/exceptions/concurr
 import { PaymentFailedException } from '../../../application/exceptions/payment-failed.exception';
 import { SeatConfirmationFailedException } from '../../../application/exceptions/seat-confirmation-failed.exception';
 import { SeatPriceNotFoundException } from '../../../application/exceptions/seat-price-not-found.exception';
+import { BookingNotFoundException } from '../../../application/exceptions/booking-not-found.exception';
+import { FlightDetailsUnavailableException } from '../../../application/exceptions/flight-details-unavailable.exception';
 
 type ReservationDomainException =
   | ReservationNotFoundException
@@ -32,11 +34,14 @@ type ReservationDomainException =
   | ConcurrencyConflictException
   | PaymentFailedException
   | SeatConfirmationFailedException
-  | SeatPriceNotFoundException;
+  | SeatPriceNotFoundException
+  | BookingNotFoundException
+  | FlightDetailsUnavailableException;
 
 const STATUS_BY_EXCEPTION = new Map<Function, HttpStatus>([
   [ReservationNotFoundException, HttpStatus.NOT_FOUND],
   [SeatPriceNotFoundException, HttpStatus.NOT_FOUND],
+  [BookingNotFoundException, HttpStatus.NOT_FOUND],
   [ReservationExpiredException, HttpStatus.CONFLICT],
   [ReservationAlreadyConfirmedException, HttpStatus.CONFLICT],
   [InvalidReservationStatusTransitionException, HttpStatus.CONFLICT],
@@ -48,6 +53,7 @@ const STATUS_BY_EXCEPTION = new Map<Function, HttpStatus>([
   [InvalidMoneyException, HttpStatus.UNPROCESSABLE_ENTITY],
   [PaymentFailedException, HttpStatus.PAYMENT_REQUIRED],
   [SeatConfirmationFailedException, HttpStatus.CONFLICT],
+  [FlightDetailsUnavailableException, HttpStatus.INTERNAL_SERVER_ERROR],
 ]);
 
 @Catch(
@@ -64,6 +70,8 @@ const STATUS_BY_EXCEPTION = new Map<Function, HttpStatus>([
   PaymentFailedException,
   SeatConfirmationFailedException,
   SeatPriceNotFoundException,
+  BookingNotFoundException,
+  FlightDetailsUnavailableException,
 )
 export class ReservationExceptionFilter implements ExceptionFilter {
   catch(exception: ReservationDomainException, host: ArgumentsHost): void {

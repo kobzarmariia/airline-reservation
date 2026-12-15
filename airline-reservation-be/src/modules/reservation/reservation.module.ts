@@ -14,6 +14,7 @@ import { CreateReservationHandler } from './application/commands/create-reservat
 import { ConfirmReservationHandler } from './application/commands/confirm-reservation/confirm-reservation.handler';
 import { CancelReservationHandler } from './application/commands/cancel-reservation/cancel-reservation.handler';
 import { ExpirePendingReservationsHandler } from './application/commands/expire-pending-reservations/expire-pending-reservations.handler';
+import { LookUpReservationHandler } from './application/queries/look-up-reservation/look-up-reservation.handler';
 import { ExpirePendingReservationsWorker } from './infrastructure/workers/expire-pending-reservations.worker';
 import { ReservationController } from './infrastructure/http/controllers/reservation.controller';
 import { ReservationExceptionFilter } from './infrastructure/http/filters/reservation-exception.filter';
@@ -40,6 +41,7 @@ import { ReservationExceptionFilter } from './infrastructure/http/filters/reserv
     ConfirmReservationHandler,
     CancelReservationHandler,
     ExpirePendingReservationsHandler,
+    LookUpReservationHandler,
     ExpirePendingReservationsWorker,
     // Scoped to this module's own domain/application exceptions only (see
     // @Catch(...) in the filter), so binding it via APP_FILTER is safe even
@@ -57,6 +59,7 @@ import { ReservationExceptionFilter } from './infrastructure/http/filters/reserv
     ConfirmReservationHandler,
     CancelReservationHandler,
     ExpirePendingReservationsHandler,
+    LookUpReservationHandler,
   ],
 })
 export class ReservationModule {}
